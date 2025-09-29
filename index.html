@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="mystyle.css">
+    <title>GuessCard</title>
+</head>
+<body>
+<div class="container">
+        <h1>Rock Paper Scissors</h1>
+         <div class="nameState">
+            <h3>Player</h3>
+            <p>v/s</p>
+            <h3>Computer</h3>
+         </div>
+         <div id="choose" style="display: none; position: absolute;">
+              <table>
+           <tr>
+             <td><button id="test1" onclick="getChooseElement1()">✌️</button></td> 
+             <td> <button  id="test2" onclick="getChooseElement2()">🤚</button></td>  
+              <td><button  id="test3" onclick="getChooseElement3()">👊</button></td>
+           </tr>
+      </table>
+         </div>
+         <div class="hand">
+            <button id="player" onclick="getCount()">👊</button>
+            <button id="computer" onclick="">👊</button>
+         </div>
+
+         <table style="display: block; margin: auto;">
+
+        <tr>
+            <th>Won:</th>
+            <td id="wonValue">0</td>
+            <th>| Lost:</th>
+            <td id="lostValue">0</td>
+            <th>| Draw:</th>
+            <td id="drawValue">0</td>
+        </tr>
+        <tr>
+            <td colspan="3"><a href="#" id="startGame" class="game" onclick="getStartGame()">Start</a></td>
+            <td colspan="3"><a href="#" id="endGame" class="game" onclick="getEndGame()">End</a></td>
+        </tr>
+        
+       </table>
+</div>
+</body>
+<script>
+    let gameContinue=false;
+    let game=1;
+    let  wonValue=0;
+    let lostValue=0;
+    let drawValue=0;
+    let image=["✌️", "🤚","👊"];
+    function getStartGame(){
+        console.log("gameStarted");
+        game=1;
+        wonValue=0;
+        lostValue=0;
+        drawValue=0;
+        gameContinue=true;
+        document.getElementById("startGame").style.backgroundColor= ' #d9d9d9';
+        
+    }
+
+    function chooseElement(){
+        document.getElementById("choose").style.display='block';
+        let position2= Math.floor(Math.random()*2);
+        document.getElementById("computer").style.animation= 'tilt-n-move-shaking 0.15s infinite';
+
+    }
+    function getChooseElement1(){
+           let position2= Math.floor(Math.random()*2);
+           document.getElementById("player").innerHTML=image[0];
+           document.getElementById("computer").innerHTML=image[position2];
+           game++;
+           document.getElementById("choose").style.display='none';
+           document.getElementById("computer").style.animation= 'none';
+           if(position2==0){
+               drawValue++;
+           }else if(position2==1){
+              wonValue++;
+           }else 
+              lostValue++;
+              setValue();
+        
+    }
+    function getChooseElement2(){
+           let position2= Math.floor(Math.random()*2);
+           document.getElementById("player").innerHTML=image[1];
+           document.getElementById("computer").innerHTML=image[position2];
+           game++;
+           document.getElementById("choose").style.display='none';
+           document.getElementById("computer").style.animation= 'none';
+           if(position2==1){
+               drawValue++;
+           }else if(position2==0){
+               lostValue++;
+           }else 
+           wonValue++;
+           setValue();
+      
+    }
+    function getChooseElement3(){
+          let position2= Math.floor(Math.random()*2);
+           document.getElementById("player").innerHTML=image[2];
+           document.getElementById("computer").innerHTML=image[position2];
+           game++;
+            document.getElementById("choose").style.display='none';
+             document.getElementById("computer").style.animation= 'none';
+             if(position2==2){
+               drawValue++;
+               }else if(position2 ==1){
+                  lostValue++;
+               }else
+                  wonValue++;
+                  setValue();
+    }
+    function getCount(){
+        if(gameContinue){
+            document.getElementById("choose").style.display='block';
+            document.getElementById("computer").style.animation= 'tilt-n-move-shaking 0.15s infinite';
+             if(game>10){
+  
+              if(lostValue>wonValue){
+                   alert('Sorry!! you didnot win the game🙃');
+                
+              }else if(lostValue<wonValue)
+              {
+                  alert('Congratulation!! you won the game😊');
+              }else {
+                       alert('Oh!!There seems to be draw😯');
+              }
+             
+              endSetup();
+  
+             }
+        }
+    }
+
+    function setValue(){
+
+        
+        document.getElementById("wonValue").innerHTML=wonValue;
+        document.getElementById("lostValue").innerHTML=lostValue;
+        document.getElementById("drawValue").innerHTML=drawValue;
+
+    }
+
+    function getEndGame(){
+          endSetup();
+          if(game<10){
+                 alert('OOps !! Round not completed🙃😯');
+                 wonValue=0;
+                 lostValue=0;
+                 drawValue=0;
+                 game=0;
+            }
+    }
+
+    function endSetup(){
+              document.getElementById("choose").style.display= 'none';
+              document.getElementById("computer").style.animation= 'none';
+              document.getElementById("wonValue").innerHTML='0';
+              document.getElementById("lostValue").innerHTML='0';
+              document.getElementById("drawValue").innerHTML='0';
+              gameContinue=false;
+              document.getElementById("startGame").style.backgroundColor= 'white';
+
+    }
+    
+
+
+</script>
+</html>

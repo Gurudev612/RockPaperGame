@@ -1,0 +1,70 @@
+.nameState{
+    display: flex;
+    padding: 2rem;
+    flex-direction: row;
+    justify-content: center;
+
+
+}
+h3{
+    text-align: center;
+    padding-left: 4rem;
+    padding-right: 4rem;
+   
+}
+h1{
+    text-align: center;
+    color: red;
+}
+.container{
+    display: block;
+    margin: auto;
+    box-shadow: 2px 2px 5px #bb5454;
+    width: 60%;
+    height:27%;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+.hand{
+    text-align: center;
+    
+
+}
+button{
+    font-size: 10rem;
+    padding-right: 5rem;
+    padding-left: 5rem;
+    border: none;
+    background-color: white;
+}
+table{
+   margin: auto;
+   display: block;
+}
+a{
+    text-decoration: none;
+    color: blue;
+}
+@keyframes tilt-n-move-shaking {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(6px, 5px) rotate(5deg); }
+  50% { transform: translate(0, 0) rotate(0eg); }
+  75% { transform: translate(-5px, 5px) rotate(-5deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+#test1, #test2, #test3{
+    background-color: white;
+    font-size: 2rem;
+    padding: 1rem;
+  
+    
+}
+#choose{
+      border: 4px solid red;
+      width: 15rem;
+      border-radius: 15%;
+}
+
+button:hover{
+    cursor: pointer;
+}
